@@ -1,0 +1,24 @@
+# Archives et sauvegardes Oracle
+outputs/
+*.zip
+*.dmp
+*.dbf
+*.ctl
+*.trc
+*.trm
+
+# Mots de passe et fichiers locaux
+.env
+.env.*
+!.env.example
+secrets/
+
+# Fichiers temporaires
+tmp/
+
+# Paramètres Data Pump et journaux à vérifier
+*.par
+*.log
+
+# Script à corriger avant publication
+work/oracle_part1/03_acces.sql
