@@ -13,7 +13,7 @@ $runId = Get-Date -Format 'yyyyMMddHHmmss'
 $samples = [Collections.Generic.List[object]]::new()
 $created = $false
 function Invoke-App([string]$action, [string]$scenario, [string]$phase) {
-    $sql = "SET ECHO OFF VERIFY OFF`nWHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK`nCONNECT COMMERCE_APP/`"$password`"@//localhost:1521/FREEPDB1`nDEFINE EXP_ACTION=$action`nDEFINE EXP_SCENARIO=$scenario`nDEFINE EXP_PHASE=$phase`nDEFINE EXP_RUN=$runId`n@/scripts/partie3/06_optimisation.sql`nEXIT`n"
+    $sql = "SET ECHO OFF VERIFY OFF`nWHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK`nCONNECT COMMERCE_APP/`"$password`"@//localhost:1521/FREEPDB1`nDEFINE EXP_ACTION=$action`nDEFINE EXP_SCENARIO=$scenario`nDEFINE EXP_PHASE=$phase`nDEFINE EXP_RUN=$runId`n@/scripts/scripts/partie3/06_optimisation.sql`nEXIT`n"
     $out = $sql | docker exec -i $Container sqlplus -s -L /nolog
     if ($LASTEXITCODE -ne 0) { throw ($out -join "`n") }
     return $out
@@ -52,7 +52,7 @@ try {
                 $out | Add-Content (Join-Path $logDir 'executions.log')
                 $m = Get-Metric $tag
                 if ($iteration -gt 0) {
-                    if (($m[0]-$previous[0]) -ne 1) { throw "Nombre d'exécutions inattendu pour $tag" }
+                    if (($m[0]-$previous[0]) -ne 1) { throw "Nombre d'exÃ©cutions inattendu pour $tag" }
                     $samples.Add([pscustomobject]@{
                         Scenario=$scenario; Phase=$phase; Run=$iteration
                         Gets=($m[1]-$previous[1]); Milliseconds=($m[2]-$previous[2])/1000
@@ -75,7 +75,7 @@ END;
 /
 "@
             Invoke-Observer $planSql | Set-Content (Join-Path $logDir "plan_${scenario}_$phase.log")
-            Write-Output "$scenario $phase terminé"
+            Write-Output "$scenario $phase terminÃ©"
         }
     }
 } finally {

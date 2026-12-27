@@ -31,7 +31,7 @@ SET DEFINE ON
 @@test_distributions.sql
 @@05_tests_negatifs.sql
 @@13_validation_v2.sql
-@@12_index_retenu.sql
+-- Index composite final : phase INDEX du maitre global, apres baseline et experiences.
 BEGIN
   DBMS_STATS.GATHER_SCHEMA_STATS(USER);
 END;
