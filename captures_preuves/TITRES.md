@@ -29,3 +29,11 @@ Titres proposés pour les légendes du rapport. Les images originales sont conse
 | [40_recuperation_horodatages_partiels.png](40_recuperation_horodatages_partiels.png) | Horodatages des six restaurations — affichage tronqué |
 
 Remarques : la capture 02 comporte une erreur SPOOL ; la 36 contient des erreurs de terminal en bas. La 39 prouve les volumes importés, pas tous les contrôles post-restauration. La 40 tronque notamment les colonnes RPO et volumes perdus : elle ne permet pas de lire ces valeurs. Les captures 37 et 38 proviennent de plans historiques affichés depuis des fichiers.
+
+Capture 41 — Verrouillage APP_REPORTING, traces d’audit et état final des comptes. DELETE WHERE 1=0 : preuve d’audit de l’instruction uniquement, aucune suppression réelle démontrée.
+
+- [42_recuperation_six_essais_RTO_RPO.png](42_recuperation_six_essais_RTO_RPO.png) — Récupération : horodatages, RTO, fenêtre RPO et pertes des six essais
+
+- [43_recuperation_validation_REPLACE.png](43_recuperation_validation_REPLACE.png) — Contrôles historiques après restauration REPLACE
+
+- [44_recuperation_validation_TRUNCATE.png](44_recuperation_validation_TRUNCATE.png) — Contrôles historiques après restauration TRUNCATE
