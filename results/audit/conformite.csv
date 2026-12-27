@@ -1,0 +1,4 @@
+"Exigence";"Test";"Resultat";"Statut";"Preuve"
+"Connexion applicative réelle";"SELECT USER et CON_NAME";"APP_OPERATEUR / FREEPDB1";"PASS";"outputs/partie43_44/test_app_operateur.log"
+"Appel procédure sécurisée";"COMMERCE_APP.RECHERCHER_CLIENTS('Nom12997')";"SECURISEE PASS lignes=1";"PASS";"outputs/partie43_44/test_app_operateur.log"
+"Procédure vulnérable inaccessible";"Appel COMMERCE_TEST.RECHERCHER_CLIENTS";"ORA-06550: line 1, column 7: PLS-00201: identifier 'COMMERCE_TEST.RECHERCHER_CLIENTS' must be declared";"PASS";"outputs/partie43_44/test_app_operateur.log"

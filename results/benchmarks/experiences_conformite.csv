@@ -1,0 +1,14 @@
+Exigence;Resultat;Statut;Preuve
+E1 equivalence;Tous compteurs MINUS MINUS ALL ordre doublons a zero;PASS;E1_equivalence.log
+E1 protocole;1 chauffe et 10 mesures par cas, plans complets;PASS;E1_execution.log
+E1 nettoyage;DDL et taille enregistres puis index supprime;PASS;"E1_index_ddl_size.log; E1_drop_index.log; E1_index_apres.log"
+E2 equivalence;Tous compteurs MINUS MINUS ALL ordre doublons a zero;PASS;E2_equivalence.log
+E2 protocole;1 chauffe et 10 mesures par cas, plans complets;PASS;E2_execution.log
+E3 equivalence;Tous compteurs MINUS MINUS ALL ordre doublons a zero;PASS;E3_equivalence.log
+E3 protocole;1 chauffe et 10 mesures par cas, plans complets;PASS;E3_execution.log
+E3 nettoyage;DDL et taille enregistres puis index supprime;PASS;"E3_index_ddl_size.log; E3_drop_index.log; E3_index_apres.log"
+E4 equivalence;Tous compteurs MINUS MINUS ALL ordre doublons a zero;PASS;E4_equivalence.log
+E4 protocole;1 chauffe et 10 mesures par cas, plans complets;PASS;E4_execution.log
+E4 nettoyage;DDL et taille enregistres puis index supprime;PASS;"E4_index_ddl_size.log; E4_drop_index.log; E4_index_apres.log"
+Index finaux;11 index du baseline, aucun candidat;PASS;E4_index_apres.log
+Droits temporaires;6 droits conserves selon instruction;PASS;droits_fin_conserves.log

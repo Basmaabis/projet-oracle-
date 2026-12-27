@@ -1,0 +1,5 @@
+La reprise est arretee avant toute requete Oracle: le canal Docker dockerDesktopLinuxEngine est introuvable. Code de retour docker: 1. Aucun controle d'index n'a ete execute et PREFLIGHT_PASS n'a pas ete obtenu. Aucune experience n'a ete relancee, aucun privilege ni index ni donnee n'a ete modifie. Aucun correctif ou redemarrage de service n'a ete tente.
+
+Le fichier preflight_experiences.sql est prepare avec WHENEVER SQLERROR EXIT FAILURE ROLLBACK en tete et / seul apres le bloc PL/SQL. Le baseline et les resultats anterieurs E1-E4 sont conserves; aucune nouvelle mesure n'est attribuee a cette reprise. La preparation et execution des nouveaux fichiers par experience n'ont pas ete poursuivies apres l'echec du controle de connexion.
+
+Precision sur le contexte: le plan baseline R1 gros client affiche 894 entrees d'index au total, 452 commandes dans la fenetre de 12 mois et 2054 lignes traitees avant la limitation. L'affirmation que 894 commandes etaient agregees dans cette fenetre est inexacte.

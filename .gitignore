@@ -22,3 +22,13 @@ tmp/
 
 # Script à corriger avant publication
 work/oracle_part1/03_acces.sql
+backup/*.dmp
+
+# Exclusions de publication
+work/
+captures_ecartees/
+backup/
+a_envoyer.txt
+**/secrets_local.sql
+**/__pycache__/
+*.pyc

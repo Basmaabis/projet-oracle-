@@ -1,0 +1,8 @@
+WHENEVER SQLERROR EXIT FAILURE;
+SET ECHO OFF;
+SET VERIFY OFF;
+SET LINESIZE 200;
+ALTER SESSION SET CONTAINER = FREEPDB1;
+SELECT username, account_status, profile FROM dba_users WHERE username = 'APP_REPORTING';
+SELECT profile, resource_name, limit FROM dba_profiles WHERE profile = 'PROFIL_APPLI' AND resource_name IN ('FAILED_LOGIN_ATTEMPTS', 'PASSWORD_LOCK_TIME') ORDER BY resource_name;
+EXIT SUCCESS;

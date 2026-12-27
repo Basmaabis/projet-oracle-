@@ -1,0 +1,22 @@
+Exigence;Script/test;Attendu;Observé;Preuve;Statut
+Dump préalable et SHA-256;Get-FileHash + sha256sum;SHA-256 attendu 0fdd694ae21a26cb5f989f11f3882efad793f025d7f12d61a059091d7aab3ed7;Fichier local 20578304 octets et hash identique dans le conteneur;preflight_rechargement_20261219.log;PASS
+Restauration de référence;COMMERCE_RESTORE_CHECK;20000/30/5000/200000/600000 et marqueur 1;Comptages identiques;preflight_rechargement_20261219.log;PASS
+Espace TS_COMMERCE et UNDO;requêtes DBA_FREE_SPACE DBA_DATA_FILES DBA_UNDO_EXTENTS;espace vérifié avant changement;TS_COMMERCE libre 869.75 Mo, UNDO 52 Mo libres alloués avec autoextension, disque 913 Go libres;preflight_rechargement_20261219.log et preflight_undo_quota_20261219.log;PASS
+Contraintes initiales;DBA_CONSTRAINTS;liste inventoriée et ENABLED VALIDATED;34 sur 34 ENABLED VALIDATED;preflight_rechargement_20261219.log;PASS
+DDL avant suppression IX_EXP_LIGNES_COUV2;DBMS_METADATA.GET_DDL;DDL conservé dans results;DDL 404 octets enregistré avant DROP;IX_EXP_LIGNES_COUV2_before_drop.sql;PASS
+Remplacement index client;replace_app_indexes.sql;index simple ID_CLIENT, ancien composite retiré;IX_COMMANDES_CLIENT(ID_CLIENT) créé, IX_COMMANDES_CLIENT_DATE retiré;replace_app_indexes_20261219.log;PASS
+Suppression index expérimental;replace_app_indexes.sql;IX_EXP retiré après sauvegarde DDL;DROP réussi;replace_app_indexes_20261219.log;PASS
+Suppression des lignes ciblées;reload_commerce_app_complet.sql;5 tables métier, lots avec COMMIT, enfant avant parent;bloc terminé avant chargement;rechargement_commerce_app_20261219.log;PASS
+Volumes après COMPLET;02_chargement_v2.sql;20000/30/5000/200000/>=600000;20000/30/5000/200000/899211;rechargement_commerce_app_20261219.log;PASS
+Statistiques;DBMS_STATS.GATHER_SCHEMA_STATS;statistiques collectées;appel réussi en 3.52 s;rechargement_commerce_app_20261219.log;PASS
+Seuils figés;test_distributions.sql;seuil SHA demandé, tous seuils satisfaits;tous les contrôles PASS, hash seuil inchangé 6D5860735AC6C0FA2AEACECA2C4B0A6987E50D19E31AC15EE92E74EA83D8147D;rechargement_commerce_app_20261219.log;PASS
+Intégrité, doublons et prix/quantités invalides;04_verification_donnees.sql;aucun doublon ou invalidité;doublons email 0, doublons lignes 0, lignes invalides 0;rechargement_commerce_app_20261219.log;PASS
+Contraintes des 5 tables rechargées;04_verification_donnees.sql;ENABLED VALIDATED;32 lignes de contraintes listées, toutes ENABLED VALIDATED;rechargement_commerce_app_20261219.log;PASS
+Toutes contraintes incluant marqueur, état final;validation finale;34 ENABLED VALIDATED;prévol 34/34, mais contrôle post-chargement global non atteint;prévol et arrêt du pilote;BLOCKED
+Prix historiques;requête join LIGNES_COMMANDE/PRODUITS;prix positifs et distincts du prix courant;899211 différents, 0 invalide;rechargement_commerce_app_20261219.log;PASS
+Négatifs, exécution du pilote;test_negatifs_toutes_contraintes.sql;un test par contrainte avec ORA réel;arrêt avant le premier cas avec ORA-01403 no data found, ligne 40;rechargement_commerce_app_20261219.log;FAIL
+Négatifs, contraintes individuelles;test_negatifs_toutes_contraintes.sql;34 opérations invalides contrôlées;aucune opération négative exécutée;rechargement_commerce_app_20261219.log;BLOCKED
+Hash commandes et lignes vs COMMERCE_TEST;hash ordonné;deux hashes identiques;non exécuté après l’échec du pilote;aucune preuve post-rechargement;BLOCKED
+USER_SEGMENTS par table et index;requête USER_SEGMENTS;mesure après chargement;non exécutée après l’échec du pilote;aucune preuve post-rechargement;BLOCKED
+Montant total COMMANDES;schéma 01_schema.sql et vérification dictionnaire;présence ou absence colonne montant total;DDL de projet sans colonne montant_total, mais dictionnaire post-rechargement et agrégat non exécutés;01_schema.sql et arrêt du pilote;BLOCKED
+Aucune modification COMMERCE_TEST/COMMERCE_RESTORE_CHECK;scope vérifié;aucune écriture sur ces schémas;aucune commande d’écriture dirigée vers ces schémas;journal d’exécution;PASS
