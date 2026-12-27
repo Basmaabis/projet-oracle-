@@ -1,0 +1,10 @@
+Exigence;Resultat;Statut;Preuve
+Politiques;4 politiques creees et activees: DELETE, UPDATE PRODUITS, LOGON echec, INSERT lignes;PASS;02_policies.log
+Suppression juillet 2025;"16428 commandes et 73932 lignes supprimees, COMMIT; 2 evenements DELETE avec retour 0";PASS;"03_incident.log;04_flush_delete.log"
+Identite des traces;"COMMERCE_INCIDENT; horodatages; USERHOST=f18a8dab9a74; sqlplus@f18a8dab9a74 (TNS V1-V3); SQL_TEXT complet";PASS;"04_flush_delete.log;07_audit_volume.log"
+LOGON echec;"ORA-01017 puis trace retour 1017; COM_INC_LOGON_FAIL et ORA_LOGIN_LOGOUT";PASS;"06_logon_echec.log;07_audit_volume.log"
+INSERT annule;"825279 -> 835279 -> 825279 lignes; 10000 rows created puis ROLLBACK";PASS;05_insert_volume.log
+Volume audit INSERT;"1 evenement pour 10000 lignes; SQL_TEXT=554 octets et 554 caracteres";PASS;07_audit_volume.log
+Taille physique totale de evenement;"Non isolable par ces mesures; AUDSYS alloue 43712512 octets avant et apres, delta 0";BLOCKED;"04_flush_delete.log;07_audit_volume.log"
+FLUSH explicite;"PLS-00302, composant retire dans Oracle 26ai; traces lues directement";BLOCKED;04_flush_indisponible.log
+Prix;"Produit 1: 143.51 avant, 144.51 pendant, 143.51 apres ROLLBACK; une trace UPDATE reussie COM_INC_PRIX avec SQL_TEXT ciblant PRIX_COURANT";PASS;"08_prix_rollback.log;09_prix_audit.log"

@@ -1,0 +1,14 @@
+Exigence;Test;Resultat;Statut;Preuve
+Precontrole autonome;Index et connexion;PREFLIGHT_PASS;PASS;preflight_experiences_reprise.log
+E1 equivalence;MINUS, MINUS ALL, ordre et doublons;Toutes differences a zero;PASS;E1_equivalence.log
+E1 mesures;Chauffe + 10 mesures par cas;Plans ALLSTATS LAST complets;PASS;E1_execution.log
+E1 nettoyage;DDL, taille, DROP candidat;Index candidat supprime apres enregistrement;PASS;"E1_index_ddl_size.log; E1_drop_index.log"
+E2 equivalence;MINUS, MINUS ALL, ordre et doublons;Toutes differences a zero;PASS;E2_equivalence.log
+E2 mesures;Chauffe + 10 mesures par cas;Plans ALLSTATS LAST complets;PASS;E2_execution.log
+E3 equivalence;MINUS, MINUS ALL, ordre et doublons;Toutes differences a zero;PASS;E3_equivalence.log
+E3 mesures;Chauffe + 10 mesures par cas;Plans ALLSTATS LAST complets;PASS;E3_execution.log
+E3 nettoyage;DDL, taille, DROP candidat;Index candidat supprime apres enregistrement;PASS;"E3_index_ddl_size.log; E3_drop_index.log"
+E4 equivalence;MINUS, MINUS ALL, ordre et doublons;Toutes differences a zero;PASS;E4_equivalence.log
+E4 mesures;Chauffe + 10 mesures par cas;Plans ALLSTATS LAST complets;PASS;E4_execution.log
+E4 nettoyage;DDL, taille, DROP candidat;Index candidat supprime apres enregistrement;PASS;"E4_index_ddl_size.log; E4_drop_index.log"
+Droits existants;Lecture du catalogue sans GRANT;6 droits conserves;PASS;"droits_avant.log; droits_fin_conserves.log"

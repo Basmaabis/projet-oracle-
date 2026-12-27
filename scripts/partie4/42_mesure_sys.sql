@@ -1,0 +1,12 @@
+WHENEVER SQLERROR EXIT FAILURE;
+SET ECHO OFF;
+SET VERIFY OFF;
+SET HEADING OFF;
+SET FEEDBACK OFF;
+SET PAGESIZE 0;
+ALTER SESSION SET CONTAINER = FREEPDB1;
+SHOW CON_NAME;
+SELECT 'TRACES|'||COUNT(*) FROM unified_audit_trail WHERE dbusername='COMMERCE_INCIDENT' AND INSTR(unified_audit_policies,'COM_INC_INSERT')>0;
+SELECT 'AUDSYS_BYTES|'||NVL(SUM(bytes),0) FROM dba_segments WHERE owner='AUDSYS';
+SELECT 'POLICY|'||policy_name||'|'||enabled_option||'|'||entity_name||'|'||success||'|'||failure FROM audit_unified_enabled_policies WHERE policy_name='COM_INC_INSERT';
+EXIT SUCCESS;

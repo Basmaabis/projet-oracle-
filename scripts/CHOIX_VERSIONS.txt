@@ -1,0 +1,15 @@
+Choix des versions copiées (copie, aucun déplacement) :
+
+- Générateur : work/oracle_part1/02_chargement_v2.sql (version v2), plutôt que l'ancien 02_chargement.sql.
+- Accès : les trois sections work/oracle_part1/03_acces_grants.sql,
+  03_acces_vues.sql et 03_acces_revoke_verify.sql; work/oracle_part1/03_acces.sql
+  n'est volontairement pas copié.
+- Tests : tests/test_acces.sql, tests/test_integrite_negatif.sql et
+  tests/complement_acces_insert.sql ont priorité pour le répertoire scripts/tests.
+- Optimisation : les scripts à la racine de work/oracle_optimisation sont retenus;
+  les répertoires datés restent des preuves et ne sont pas recopiés.
+- Récupération : work/oracle_part2, avec ses scripts recup_* et le lanceur Data Pump.
+  Les fichiers parfile nécessaires au lanceur sont également copiés dans partie2/.
+- Sécurité/audit : work/oracle_part4 et, pour les compléments nommés, la version
+  datée complement_20261221_150730.
+- Sécurité 4.4 : les trois SQL de docs/partie43_44 sont copiés dans partie4/.

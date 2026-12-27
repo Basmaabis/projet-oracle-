@@ -1,0 +1,11 @@
+Exigence;Resultat;Statut;Preuve ligne
+Six droits V$ revoques;Aucun droit cible apres les six REVOKE;PASS;01_revoke_preflight.log:27
+Deux index conserves;Composite IX_AB_CMD_CLIENT_DATE et IX_COMMANDES_CLIENT presents;PASS;01_revoke_preflight.log:34
+Fonction de complexite;Function created.;PASS;02_profil.log:5
+PROFIL_APPLI cree;Profile created.;PASS;02_profil.log:8
+Profil applique aux deux comptes;"Deux ALTER USER reussis; comptes listes avec PROFIL_APPLI";PASS;02_profil.log:11
+Cinq echecs de connexion;5 ORA-01017 observes;PASS;03_verrouillage.log:4
+Verrouillage;"ORA-28000: The account is locked; login denied.";PASS;03_verrouillage.log:34
+Deverrouillage;"User altered.; APP_REPORTING OPEN";PASS;03_verrouillage.log:54
+Comptes ouverts recenses;DBA_USERS en lecture seule;PASS;02_profil.log:132
+Droits PUBLIC recenses;DBA_TAB_PRIVS en lecture seule;PASS;02_profil.log:135

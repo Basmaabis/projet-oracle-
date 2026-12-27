@@ -1,0 +1,7 @@
+Exigence;Resultat;Statut;Preuve
+Politiques existantes et actives;"COM_INC_DELETE, COM_INC_PRIX, COM_INC_INSERT actives pour COMMERCE_INCIDENT; COM_INC_LOGON_FAIL active pour COMMERCE_INCIDENT et APP_REPORTING en echec seulement";PASS;"10_preflight_complement.log;11_activation_logon.log"
+Suppression janvier 2024;"6635 commandes et 29766 lignes supprimees, COMMIT; deux traces DELETE avec utilisateur, heure, host, programme et SQL_TEXT";PASS;"12_incident.log;16_traces.log"
+APP_REPORTING cinq echecs;"5 ORA-01017, 5 traces LOGON retour 1017 avec COM_INC_LOGON_FAIL; compte LOCKED(TIMED) apres le test, pas de deblocage execute";PASS;"13_logon_1.log a 13_logon_5.log;16_traces.log"
+INSERT 10000 puis ROLLBACK;"795513 avant, 805513 pendant, 795513 apres; un evenement INSERT";PASS;"15_insert.log;16_traces.log"
+Taille mesuree;"SQL_TEXT complet 561 octets ASCII; taille physique totale evenement non isolee; allocation globale AUDSYS 43712512 octets avant/apres";PASS;"14_volume_before.log;16_traces.log"
+FLUSH_UNIFIED_AUDIT_TRAIL;"Composant absent sur Oracle 26ai, PLS-00302 historique; lecture directe des traces reussie";FAIL;"04_flush_indisponible.log;16_traces.log"

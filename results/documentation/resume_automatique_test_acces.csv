@@ -1,0 +1,22 @@
+Test;Code;Message observe;Statut
+OPERATEUR - lecture clients;0;1 row selected.;PASS
+OPERATEUR - changement du statut;0;"1 row updated.; Rollback complete.";PASS
+OPERATEUR - prix produit interdit;ORA-41900;"ORA-41900: missing UPDATE privilege on ""COMMERCE_APP"".""PRODUITS""";PASS
+OPERATEUR - autre colonne commande interdite;ORA-41900;"ORA-41900: missing UPDATE privilege on ""COMMERCE_APP"".""COMMANDES""";PASS
+OPERATEUR - suppression interdite;ORA-41900;"ORA-41900: missing DELETE privilege on ""COMMERCE_APP"".""COMMANDES""";PASS
+OPERATEUR - creation objet interdite, dernier test de cette session;ORA-01031;ORA-01031: insufficient privileges;PASS
+REPORTING - lecture des deux vues;0;"1 row selected.; 1 row selected.";PASS
+REPORTING - R1 depuis ID_CLIENT, sans donnees personnelles;0;1 row selected.;PASS
+REPORTING - R2 mois et categorie, hors annulees;0;720 rows selected.;PASS
+REPORTING - R3 dix produits, hors annulees;0;10 rows selected.;PASS
+REPORTING - CLIENTS invisible;ORA-00942;"ORA-00942: table or view ""COMMERCE_APP"".""CLIENTS"" does not exist";PASS
+REPORTING - tables de base invisibles;ORA-00942;"ORA-00942: table or view ""COMMERCE_APP"".""COMMANDES"" does not exist";PASS
+REPORTING - tables de base invisibles;ORA-00942;"ORA-00942: table or view ""COMMERCE_APP"".""LIGNES_COMMANDE"" does not exist";PASS
+REPORTING - tables de base invisibles;ORA-00942;"ORA-00942: table or view ""COMMERCE_APP"".""PRODUITS"" does not exist";PASS
+REPORTING - tables de base invisibles;ORA-00942;"ORA-00942: table or view ""COMMERCE_APP"".""CATEGORIES"" does not exist";PASS
+REPORTING - ecriture sur la vue interdite;ORA-41900;"ORA-41900: missing UPDATE privilege on ""COMMERCE_APP"".""V_RPT_COMMANDES""";PASS
+REPORTING - ecriture sur la vue interdite;ORA-41900;"ORA-41900: missing INSERT privilege on ""COMMERCE_APP"".""V_RPT_COMMANDES""";PASS
+REPORTING - creation objet interdite, dernier test de cette session;ORA-01031;ORA-01031: insufficient privileges;PASS
+INSERT commande valide;0;1 row created.;PASS
+INSERT ligne valide;0;1 row created.;PASS
+ROLLBACK des deux INSERT;0;"Rollback complete.; deux comptages apres rollback a zero";PASS
