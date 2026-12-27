@@ -2,7 +2,7 @@
 
 ## Structure
 
-- `scripts/partie1/` : schéma, générateur v2, validations et habilitations (l'ancien `03_acces.sql` n'est pas copié).
+- `scripts/partie1/` : schéma, générateur v2, validations et habilitations .
 - `scripts/partie2/` : récupération/Data Pump.
 - `scripts/partie3/` : baseline et expériences d'optimisation.
 - `scripts/partie4/` : profil, audit et sécurité.
