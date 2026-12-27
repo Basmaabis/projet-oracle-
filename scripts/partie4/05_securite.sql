@@ -1,13 +1,39 @@
+@@../charger_secrets.sql
 -- Partie 4 : securite. A lancer en SYSDBA, apres le schema, les donnees et les acces.
 --   sqlplus / as sysdba @05_securite.sql
 -- Verrouille COMMERCE_APP a la fin : a executer en dernier.
 SET ECHO OFF VERIFY OFF DEFINE ON SERVEROUTPUT ON FEEDBACK ON
 SET LINESIZE 200 PAGESIZE 100 LONG 4000
 WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-ACCEPT p_operateur_pwd CHAR PROMPT 'Mot de passe APP_OPERATEUR : ' HIDE
-ACCEPT p_reporting_pwd CHAR PROMPT 'Mot de passe APP_REPORTING : ' HIDE
 SPOOL /scripts/logs/05_securite.log
 ALTER SESSION SET CONTAINER=FREEPDB1;
+
+-- Le schema incident doit provenir de l'import Data Pump complet.
+DECLARE n NUMBER;
+BEGIN
+ SELECT COUNT(*) INTO n FROM dba_users WHERE username='COMMERCE_INCIDENT';
+ IF n<>1 THEN RAISE_APPLICATION_ERROR(-20086,'Import COMMERCE_INCIDENT manquant : executer la preparation Data Pump'); END IF;
+ SELECT COUNT(*) INTO n FROM dba_tables WHERE owner='COMMERCE_INCIDENT'
+ AND table_name IN ('CLIENTS','CATEGORIES','PRODUITS','COMMANDES','LIGNES_COMMANDE','COMMERCE_PROJECT_MARKER');
+ IF n<>6 THEN RAISE_APPLICATION_ERROR(-20087,'Import incomplet : cinq tables metier et COMMERCE_PROJECT_MARKER requis'); END IF;
+ SELECT COUNT(*) INTO n FROM dba_constraints WHERE owner='COMMERCE_INCIDENT'
+ AND table_name IN ('CLIENTS','CATEGORIES','PRODUITS','COMMANDES','LIGNES_COMMANDE','COMMERCE_PROJECT_MARKER')
+ AND status='ENABLED' AND validated='VALIDATED';
+ IF n<>34 THEN RAISE_APPLICATION_ERROR(-20088,'Import COMMERCE_INCIDENT non valide : 34 contraintes requises'); END IF;
+ SELECT COUNT(*) INTO n FROM dba_constraints WHERE owner='COMMERCE_INCIDENT'
+ AND table_name IN ('CLIENTS','CATEGORIES','PRODUITS','COMMANDES','LIGNES_COMMANDE')
+ AND status='ENABLED' AND validated='VALIDATED';
+ IF n<>32 THEN RAISE_APPLICATION_ERROR(-20089,'32 contraintes metier ENABLED VALIDATED requises'); END IF;
+ SELECT COUNT(*) INTO n FROM dba_constraints WHERE owner='COMMERCE_INCIDENT'
+ AND table_name='COMMERCE_PROJECT_MARKER'
+ AND status='ENABLED' AND validated='VALIDATED';
+ IF n<>2 THEN RAISE_APPLICATION_ERROR(-20090,'2 contraintes de provenance ENABLED VALIDATED requises'); END IF;
+ SELECT COUNT(*) INTO n FROM dba_constraints WHERE owner='COMMERCE_INCIDENT'
+ AND table_name IN ('CLIENTS','CATEGORIES','PRODUITS','COMMANDES','LIGNES_COMMANDE','COMMERCE_PROJECT_MARKER')
+ AND (status<>'ENABLED' OR validated<>'VALIDATED');
+ IF n<>0 THEN RAISE_APPLICATION_ERROR(-20091,'Contraintes non activees ou non validees dans le schema incident'); END IF;
+END;
+/
 
 PROMPT === 4.1 Profil et complexite ===
 CREATE OR REPLACE FUNCTION SYS.COMMERCE_VERIFY_PASSWORD(
@@ -49,14 +75,16 @@ DECLARE
     IF n=0 THEN EXECUTE IMMEDIATE 'CREATE AUDIT POLICY '||p_nom||' ACTIONS '||p_actions; END IF;
   END;
 BEGIN
-  creer('SEC_DELETE','DELETE ON COMMERCE_APP.COMMANDES, DELETE ON COMMERCE_APP.LIGNES_COMMANDE');
-  creer('SEC_PRIX','UPDATE ON COMMERCE_APP.PRODUITS');
-  creer('SEC_LOGON_FAIL','LOGON');
+  creer('COM_INC_DELETE','DELETE ON COMMERCE_INCIDENT.COMMANDES, DELETE ON COMMERCE_INCIDENT.LIGNES_COMMANDE');
+  creer('COM_INC_PRIX','UPDATE ON COMMERCE_INCIDENT.PRODUITS');
+  creer('COM_INC_LOGON_FAIL','LOGON');
+  creer('COM_INC_INSERT','INSERT ON COMMERCE_INCIDENT.LIGNES_COMMANDE');
 END;
 /
-AUDIT POLICY SEC_DELETE;
-AUDIT POLICY SEC_PRIX;
-AUDIT POLICY SEC_LOGON_FAIL WHENEVER NOT SUCCESSFUL;
+AUDIT POLICY COM_INC_DELETE;
+AUDIT POLICY COM_INC_PRIX;
+AUDIT POLICY COM_INC_LOGON_FAIL BY APP_REPORTING WHENEVER NOT SUCCESSFUL;
+AUDIT POLICY COM_INC_INSERT BY COMMERCE_INCIDENT;
 
 PROMPT === 4.4 Injection SQL : version corrigee et version vulnerable ===
 CREATE OR REPLACE PROCEDURE commerce_app.rechercher_clients(
@@ -111,8 +139,8 @@ END;
 /
 
 PROMPT === Tests d audit sans modification de donnees ===
-DELETE FROM commerce_app.lignes_commande WHERE 1=0;
-UPDATE commerce_app.produits SET prix_courant=prix_courant+1 WHERE id_produit=1;
+DELETE FROM commerce_incident.lignes_commande WHERE 1=0;
+UPDATE commerce_incident.produits SET prix_courant=prix_courant+1 WHERE id_produit=1;
 ROLLBACK;
 
 WHENEVER SQLERROR CONTINUE NONE
@@ -144,11 +172,11 @@ SELECT dbusername, event_timestamp, userhost, action_name, object_name,
        return_code, sql_text
 FROM unified_audit_trail
 WHERE event_timestamp_utc >= SYS_EXTRACT_UTC(SYSTIMESTAMP) - INTERVAL '10' MINUTE
-  AND REGEXP_LIKE(unified_audit_policies,'SEC_(DELETE|PRIX|LOGON_FAIL)')
+  AND REGEXP_LIKE(unified_audit_policies,'COM_INC_(DELETE|PRIX|LOGON_FAIL|INSERT)')
 ORDER BY event_timestamp;
 
 PROMPT === 4.1 Proprietaire verrouille, PUBLIC et comptes ouverts ===
-ALTER USER commerce_app ACCOUNT LOCK;
+-- Verrouillage COMMERCE_APP reserve a FINALISATION, apres toutes les phases.
 SELECT username, account_status, profile FROM dba_users
 WHERE username IN ('COMMERCE_APP','APP_OPERATEUR','APP_REPORTING');
 SELECT owner, table_name, privilege FROM dba_tab_privs

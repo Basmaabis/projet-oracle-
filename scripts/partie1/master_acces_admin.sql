@@ -1,3 +1,4 @@
+@@../charger_secrets.sql
 -- SYSDBA, nouvelle instance uniquement, aucune connexion applicative.
 SET ECHO OFF VERIFY OFF DEFINE ON
 WHENEVER OSERROR EXIT FAILURE ROLLBACK
@@ -14,8 +15,6 @@ BEGIN
   IF n<>1 THEN RAISE_APPLICATION_ERROR(-20037,'Proprietaire dedie attendu'); END IF;
 END;
 /
-ACCEPT p_operateur_pwd CHAR PROMPT 'Secret APP_OPERATEUR : ' HIDE
-ACCEPT p_reporting_pwd CHAR PROMPT 'Secret APP_REPORTING : ' HIDE
 CREATE ROLE role_operateur;
 CREATE ROLE role_reporting;
 CREATE USER app_operateur IDENTIFIED BY "&&p_operateur_pwd";

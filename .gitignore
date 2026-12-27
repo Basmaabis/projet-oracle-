@@ -16,11 +16,11 @@ secrets/
 # Fichiers temporaires
 tmp/
 
-# Paramètres Data Pump et journaux à vérifier
+# ParamÃƒÂ¨tres Data Pump et journaux ÃƒÂ  vÃƒÂ©rifier
 *.par
 *.log
 
-# Script à corriger avant publication
+# Script ÃƒÂ  corriger avant publication
 work/oracle_part1/03_acces.sql
 backup/*.dmp
 
@@ -32,3 +32,8 @@ a_envoyer.txt
 **/secrets_local.sql
 **/__pycache__/
 *.pyc
+
+# Entrees fixes des lanceurs, a livrer avec les scripts
+!scripts/partie3/ressources/
+!scripts/partie3/ressources/**
+!secrets_local.example.sql

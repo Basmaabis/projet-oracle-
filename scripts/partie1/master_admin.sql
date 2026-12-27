@@ -1,3 +1,4 @@
+@@../charger_secrets.sql
 -- Initialisation exclusivement dans une nouvelle instance Oracle isolée.
 -- Session SYSDBA, aucun script applicatif exécuté ici.
 SET ECHO OFF VERIFY OFF DEFINE ON
@@ -22,7 +23,6 @@ BEGIN
 END;
 /
 -- Saisir un secret sans guillemet double ni esperluette.
-ACCEPT p_initial_pwd CHAR PROMPT 'Secret initial COMMERCE_APP : ' HIDE
 CREATE TABLESPACE ts_commerce DATAFILE SIZE 128M AUTOEXTEND ON NEXT 64M MAXSIZE 1024M;
 CREATE USER commerce_app IDENTIFIED BY "&&p_initial_pwd"
   DEFAULT TABLESPACE ts_commerce TEMPORARY TABLESPACE temp QUOTA 1024M ON ts_commerce;
