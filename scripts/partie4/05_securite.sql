@@ -1,4 +1,4 @@
-@@../charger_secrets.sql
+@/scripts/scripts/charger_secrets.sql
 -- Partie 4 : securite. A lancer en SYSDBA, apres le schema, les donnees et les acces.
 --   sqlplus / as sysdba @05_securite.sql
 -- Verrouille COMMERCE_APP a la fin : a executer en dernier.

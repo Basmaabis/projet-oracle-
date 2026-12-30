@@ -1,0 +1,12 @@
+{
+  "liens_locaux": 149,
+  "liens_manquants": [],
+  "seuils_sha256": "6D5860735AC6C0FA2AEACECA2C4B0A6987E50D19E31AC15EE92E74EA83D8147D",
+  "seuils_inchanges": true,
+  "statuts": {
+    "PASS": 104,
+    "FAIL": 1,
+    "BLOCKED": 3
+  },
+  "reconstruction_reelle_executee": false
+}

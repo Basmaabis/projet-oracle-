@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-12-29T20:14:25.0284863Z",
+  "status": "BLOCKED",
+  "stage": "prerequis_memoire",
+  "docker_version": "29.9.2",
+  "docker_vm_memory_bytes": 8091037696,
+  "host_total_memory_kib": 16313596,
+  "host_free_memory_kib_at_check": 955240,
+  "disk_C_free_bytes_at_check": 152117575680,
+  "oracle_image_local": "container-registry.oracle.com/database/free:latest",
+  "oracle_image_id_prefix": "f5a1791bf562",
+  "oracle_test_present": false,
+  "container_created": false,
+  "volume_created": false,
+  "sql_executed": false,
+  "existing_container_modified": false,
+  "reason": "Environ 0,91 Gio de RAM physique libre sur hote : marge insuffisante pour une seconde instance Oracle. Reprendre apres liberation de memoire par utilisateur et nouvelle mesure.",
+  "static_findings": [
+    "EXECUTION.md utilise COMPLET_ACCES, phase inexistante ; phase attendue TEST_ACCES.",
+    "EXECUTION.md contient encore des instructions de reprise et CTAS perimees. Corrections non effectuees dans ce diagnostic bloque."
+  ]
+}

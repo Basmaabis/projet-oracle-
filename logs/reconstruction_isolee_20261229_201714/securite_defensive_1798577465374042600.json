@@ -1,0 +1,12 @@
+{
+  "phase": "SECURITE_DEFENSIVE",
+  "role": "SYS",
+  "mode": "COMPLET",
+  "returncode": 118,
+  "seconds": 0.3678657000000385,
+  "errors": [
+    "ORA-20086: Import COMMERCE_INCIDENT manquant : executer la preparation Data Pump",
+    "ORA-06512: at line 4"
+  ],
+  "log": "securite_defensive_1798577465374042600.log"
+}

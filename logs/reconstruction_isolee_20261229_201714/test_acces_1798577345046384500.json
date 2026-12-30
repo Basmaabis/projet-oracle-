@@ -1,0 +1,31 @@
+{
+  "phase": "TEST_ACCES",
+  "role": "SYS",
+  "mode": "COMPLET",
+  "returncode": 0,
+  "seconds": 4.0701924999993935,
+  "errors": [
+    "ORA-41900: missing UPDATE privilege on \"COMMERCE_APP\".\"PRODUITS\"",
+    "ORA-41900: missing UPDATE privilege on \"COMMERCE_APP\".\"COMMANDES\"",
+    "ORA-41900: missing DELETE privilege on \"COMMERCE_APP\".\"COMMANDES\"",
+    "ORA-06550: line 1, column 7:",
+    "PLS-00201: identifier 'COMMERCE_TEST.RECHERCHER_CLIENTS' must be declared",
+    "ORA-06550: line 1, column 7:",
+    "ORA-01031: insufficient privileges",
+    "ORA-00942: table or view \"COMMERCE_APP\".\"CLIENTS\" does not exist",
+    "ORA-00942: table or view \"COMMERCE_APP\".\"COMMANDES\" does not exist",
+    "ORA-00942: table or view \"COMMERCE_APP\".\"LIGNES_COMMANDE\" does not exist",
+    "ORA-00942: table or view \"COMMERCE_APP\".\"PRODUITS\" does not exist",
+    "ORA-00942: table or view \"COMMERCE_APP\".\"CATEGORIES\" does not exist",
+    "ORA-41900: missing UPDATE privilege on \"COMMERCE_APP\".\"V_RPT_COMMANDES\"",
+    "ORA-41900: missing INSERT privilege on \"COMMERCE_APP\".\"V_RPT_COMMANDES\"",
+    "ORA-06550: line 1, column 7:",
+    "PLS-00201: identifier 'COMMERCE_APP.RECHERCHER_CLIENTS' must be declared",
+    "ORA-06550: line 1, column 7:",
+    "ORA-06550: line 1, column 7:",
+    "PLS-00201: identifier 'COMMERCE_TEST.RECHERCHER_CLIENTS' must be declared",
+    "ORA-06550: line 1, column 7:",
+    "ORA-01031: insufficient privileges"
+  ],
+  "log": "test_acces_1798577345046384500.log"
+}

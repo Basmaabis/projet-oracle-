@@ -1,0 +1,9 @@
+{
+  "phase": "ADMIN",
+  "role": "SYS",
+  "mode": "COMPLET",
+  "returncode": 1,
+  "seconds": 0.27030829999966954,
+  "errors": [],
+  "log": "admin_1798576877843407200.log"
+}

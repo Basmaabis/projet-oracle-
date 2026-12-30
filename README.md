@@ -1,36 +1,40 @@
 # Projet Oracle
 
-## Structure
+## Prérequis
 
-- `scripts/partie1/` : schÃ©ma, gÃ©nÃ©rateur v2, validations et habilitations (l'ancien `03_acces.sql` n'est pas copiÃ©).
-- `scripts/partie2/` : rÃ©cupÃ©ration/Data Pump.
-- `scripts/partie3/` : baseline et expÃ©riences d'optimisation.
-- `scripts/partie4/` : profil, audit et sÃ©curitÃ©.
-- `scripts/tests/` : tests SQL d'intÃ©gritÃ© et d'accÃ¨s ; `tests/` : utilitaire Python de rÃ©sumÃ© des tests ; `tools/` : utilitaires de lancement.
-- `results/` : preuves historiques, inchangÃ©es.
+- Docker Desktop et Docker CLI, avec un conteneur Oracle Database Free accessible.
+- SQL*Plus pour Oracle 26ai Free et le PDB `FREEPDB1` ouvert. Les journaux livrés indiquent Oracle AI Database 26ai Free, version `23.26.4.0.0`.
+- Monter la racine du projet dans le conteneur sous `/scripts` : les scripts SQL utilisent ce chemin.
+- Pour les lanceurs Python de la partie 3, disposer de Python 3 et des bibliothèques indiquées par les scripts.
+- Avant le lancement, copier `secrets_local.example.sql` en `secrets_local.sql` et remplacer localement les valeurs factices. Ce fichier privé est ignoré par Git; ne jamais placer les mots de passe dans le dépôt ou les journaux.
 
-## Ordre de rÃ©fÃ©rence
+## Comptes Oracle
 
-1. En schÃ©ma applicatif dÃ©diÃ©, lancer `scripts/partie1/master.sql COMPLET` ; ce maÃ®tre appelle le schÃ©ma, le chargement v2 et les validations. Le mode COMPLET exige sa procÃ©dure de reconstruction contrÃ´lÃ©e.
-2. ExÃ©cuter les sections d'accÃ¨s (`partie1/03_acces_*`), puis les tests SQL dans `scripts/tests/`.
-3. Effectuer la rÃ©cupÃ©ration (`partie2`), le baseline avant les expÃ©riences (`partie3`), puis la sÃ©curitÃ© et l'audit (`partie4`).
+| Compte | Utilisation |
+| --- | --- |
+| `SYS AS SYSDBA` | Administration, configuration des accès, contrôles de sécurité et finalisation. |
+| `COMMERCE_APP` | Propriétaire du schéma métier; chargement COMPLET, vues et index. |
+| `APP_OPERATEUR` | Tests des droits opérateur et de la procédure sécurisée. |
+| `APP_REPORTING` | Tests des vues et des refus d’accès aux tables métier. |
+| `COMMERCE_INCIDENT` | Scénarios isolés de récupération et d’audit; son import Data Pump complet est requis par `05_securite.sql`. |
+| `COMMERCE_TEST` | Scénario isolé de procédure vulnérable. |
+| `COMMERCE_RESTORE_CHECK` | Vérifications de restauration. |
 
-Les scripts SQL sont Ã  lancer selon leur prÃ©requis Oracle et depuis la racine du projet. Les chemins `/scripts` dÃ©signent le montage interne Docker.
+## Ordre d’exécution
 
-## Secret de connexion
+Depuis la racine du projet, lancer les phases du maître global séparément et avec le compte requis :
 
-DÃ©finir `COMMERCE_PASSWORD` dans l'environnement de l'utilisateur avant un lanceur. La valeur n'est jamais stockÃ©e dans ce dÃ©pÃ´t, les scripts ni les journaux.
+1. `ADMIN COMPLET` en `SYS AS SYSDBA`.
+2. `DONNEES COMPLET` en `COMMERCE_APP`.
+3. `ACCES_ADMIN` en `SYS AS SYSDBA`, puis `ACCES_APP` en `COMMERCE_APP`.
+4. `PROCEDURE` en `SYS AS SYSDBA`, puis `TEST_ACCES` en `SYS AS SYSDBA` (le script ouvre les sessions de test).
+5. Partie 2 : import initial et point T0 requis, puis suivre scripts/partie2/04_recuperation.sql et ses prérequis.
+6. Partie 3 : exécuter le baseline puis les expériences; créer l’index retenu avec la phase `INDEX` en `COMMERCE_APP` après les mesures.
+7. Partie 4 : exécuter `scripts/partie4/05_securite.sql` en SYSDBA après l’import complet de `COMMERCE_INCIDENT` et les prérequis du script.
+8. Terminer par `FINALISATION` en SYSDBA.
 
-## Lancement global
+Le maître global s’invoque avec `@scripts/master_global.sql PHASE COMPLET`. `05_securite.sql`, la récupération et les mesures de la partie 3 sont des étapes distinctes; suivre leurs prérequis avant de les lancer.
 
-Voir [EXECUTION.md](EXECUTION.md) et le [maitre global par phase](scripts/master_global.sql). Le chargement de partie 1 ne cree plus le composite : baseline et experiences avant la phase INDEX. Les sessions administratives et applicatives restent distinctes. Les dossiers logs sont prepares ; aucune reconstruction reelle validee.
+## Durée du chargement
 
-## Environnement et preuves livrÃ©es
-
-Oracle AI Database 26ai Free, version 23.26.4.0.0 ; PDB FREEPDB1. PropriÃ©taire mÃ©tier COMMERCE_APP ; comptes APP_OPERATEUR et APP_REPORTING ; schÃ©mas de travail COMMERCE_INCIDENT, COMMERCE_TEST et COMMERCE_RESTORE_CHECK. Les Ã©tats des comptes sont historiques et ne sont pas supposÃ©s actuels.
-
-Chargement COMPLET applicatif : 54,11 secondes, selon results/rechargement_commerce_app_20261219.log, ligne DUREE_SECONDES=54.11. Volumes de rÃ©fÃ©rence : 20 000 clients, 30 catÃ©gories, 5 000 produits, 200 000 commandes et 899 211 lignes. Cette mesure n'est pas une nouvelle exÃ©cution.
-
-Ordre : administration et chargement COMPLET, accÃ¨s et vues, phase PROCEDURE, tests d'accÃ¨s, rÃ©cupÃ©ration dÃ©diÃ©e, baseline sans composite, expÃ©riences, index retenu, sÃ©curitÃ© supervisÃ©e, FINALISATION. En reprise, MAINTENANCE en SYSDBA permet de dÃ©verrouiller le propriÃ©taire sans recrÃ©er ses donnÃ©es. Voir EXECUTION.md pour les limites et le fichier local de secrets ignorÃ©. Reconstruction rÃ©elle complÃ¨te : non testÃ©e.
-
-Les entrées fixes des lanceurs de partie 3 sont livrées dans `scripts/partie3/ressources/` ; `work/` sert aux nouvelles sorties. Pour les secrets privés, utiliser le modèle [secrets_local.example.sql](secrets_local.example.sql) et suivre [EXECUTION.md](EXECUTION.md). Le fichier réel secrets_local.sql reste ignoré. La durée historique 54,11 s correspond au chargeur COMPLET (journal livré, lignes 6 à 11), hors suppression préalable et validations.
+Le journal `results/rechargement_commerce_app_20261219.log` indique `54.11` secondes pour le chargement applicatif en mode `COMPLET` (environ 55 secondes). Cette durée correspond au chargement; elle exclut la suppression préalable et les validations.

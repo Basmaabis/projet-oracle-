@@ -1,0 +1,103 @@
+{
+  "controle": "statique uniquement",
+  "Oracle_execute": false,
+  "Docker_execute": false,
+  "python_syntaxe": 25,
+  "appels_sql_fixes_resolus": 28,
+  "reconstruction_statique": [
+    {
+      "test": "Dependances directes presentes",
+      "statut": "PASS"
+    },
+    {
+      "test": "Generateur v2 uniquement",
+      "statut": "PASS"
+    },
+    {
+      "test": "Aucun script administratif dans master applicatif",
+      "statut": "PASS"
+    },
+    {
+      "test": "Mode verifie avant DDL",
+      "statut": "PASS"
+    },
+    {
+      "test": "Protection schema non vide avant DDL",
+      "statut": "PASS"
+    },
+    {
+      "test": "Aucun changement de connexion dans master applicatif",
+      "statut": "PASS"
+    },
+    {
+      "test": "Dependances transitives presentes",
+      "statut": "PASS"
+    },
+    {
+      "test": "Pas de connexion dans arbre applicatif",
+      "statut": "PASS"
+    },
+    {
+      "test": "Index simple FK dans schema",
+      "statut": "PASS"
+    },
+    {
+      "test": "Composite final separe du baseline",
+      "statut": "PASS"
+    },
+    {
+      "test": "Generateur et seuils inchanges",
+      "statut": "PASS"
+    },
+    {
+      "test": "Seuils figes attendus",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_admin.sql sans session applicative",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_admin.sql garde SYSDBA",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_admin.sql sans DROP",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_acces_admin.sql sans session applicative",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_acces_admin.sql garde SYSDBA",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_acces_admin.sql sans DROP",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_finalisation_admin.sql sans session applicative",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_finalisation_admin.sql garde SYSDBA",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_finalisation_admin.sql sans DROP",
+      "statut": "PASS"
+    },
+    {
+      "test": "Arret sans remplacement dans initialisation",
+      "statut": "PASS"
+    }
+  ],
+  "limites": [
+    "Appels SQL dynamiques verifies par leurs cibles connues uniquement",
+    "Data Pump et securite supervises",
+    "Reconstruction reelle non executee",
+    "Rapport academique absent"
+  ]
+}

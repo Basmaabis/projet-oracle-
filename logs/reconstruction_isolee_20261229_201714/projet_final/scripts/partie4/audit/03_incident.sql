@@ -1,0 +1,11 @@
+SET ECHO OFF VERIFY OFF PAGES 1000 LINES 240 LONG 20000 NUMWIDTH 24
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+SELECT USER,SYS_CONTEXT('USERENV','CON_NAME') con_name FROM dual;
+SELECT COUNT(*) commandes_avant FROM commandes;
+SELECT COUNT(*) lignes_avant FROM lignes_commande;
+DELETE /* AUD_20261221_150257_DELETE_LIGNES */ FROM lignes_commande WHERE id_commande IN (SELECT id_commande FROM commandes WHERE date_commande>=DATE '2025-07-01' AND date_commande<DATE '2025-08-01');
+DELETE /* AUD_20261221_150257_DELETE_COMMANDES */ FROM commandes WHERE date_commande>=DATE '2025-07-01' AND date_commande<DATE '2025-08-01';
+COMMIT;
+SELECT COUNT(*) commandes_apres FROM commandes;
+SELECT COUNT(*) lignes_apres FROM lignes_commande;
+EXIT SUCCESS ROLLBACK

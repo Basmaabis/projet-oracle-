@@ -1,0 +1,142 @@
+[
+  {
+    "test": "TEST OPERATEUR - lecture clients",
+    "status": "PASS",
+    "messages": [],
+    "reason": "Sortie autorisee observee sans erreur Oracle"
+  },
+  {
+    "test": "TEST OPERATEUR - changement du statut",
+    "status": "PASS",
+    "messages": [],
+    "reason": "Sortie autorisee observee sans erreur Oracle"
+  },
+  {
+    "test": "TEST OPERATEUR - prix produit interdit",
+    "status": "PASS",
+    "messages": [
+      "ORA-41900: missing UPDATE privilege on \"COMMERCE_APP\".\"PRODUITS\""
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST OPERATEUR - autre colonne commande interdite",
+    "status": "PASS",
+    "messages": [
+      "ORA-41900: missing UPDATE privilege on \"COMMERCE_APP\".\"COMMANDES\""
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST OPERATEUR - suppression interdite",
+    "status": "PASS",
+    "messages": [
+      "ORA-41900: missing DELETE privilege on \"COMMERCE_APP\".\"COMMANDES\""
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST OPERATEUR - RECHERCHER_CLIENTS corrigee (4.4)",
+    "status": "PASS",
+    "messages": [],
+    "reason": "Sortie autorisee observee sans erreur Oracle"
+  },
+  {
+    "test": "TEST OPERATEUR - procedure vulnerable interdite (4.4)",
+    "status": "BLOCKED",
+    "messages": [
+      "ORA-06550: line 1, column 7:",
+      "PLS-00201: identifier 'COMMERCE_TEST.RECHERCHER_CLIENTS' must be declared",
+      "ORA-06550: line 1, column 7:"
+    ],
+    "reason": "Objet COMMERCE_TEST absent de la reconstruction : refus non attribuable au seul privilege"
+  },
+  {
+    "test": "TEST OPERATEUR - creation objet interdite, dernier test de cette session",
+    "status": "PASS",
+    "messages": [
+      "ORA-01031: insufficient privileges"
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST REPORTING - lecture des deux vues",
+    "status": "PASS",
+    "messages": [],
+    "reason": "Sortie autorisee observee sans erreur Oracle"
+  },
+  {
+    "test": "TEST REPORTING - R1 depuis ID_CLIENT, sans donnees personnelles",
+    "status": "PASS",
+    "messages": [],
+    "reason": "Sortie autorisee observee sans erreur Oracle"
+  },
+  {
+    "test": "TEST REPORTING - R2 mois et categorie, hors annulees",
+    "status": "PASS",
+    "messages": [],
+    "reason": "Sortie autorisee observee sans erreur Oracle"
+  },
+  {
+    "test": "TEST REPORTING - R3 dix produits, hors annulees",
+    "status": "PASS",
+    "messages": [],
+    "reason": "Sortie autorisee observee sans erreur Oracle"
+  },
+  {
+    "test": "TEST REPORTING - CLIENTS invisible",
+    "status": "PASS",
+    "messages": [
+      "ORA-00942: table or view \"COMMERCE_APP\".\"CLIENTS\" does not exist"
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST REPORTING - tables de base invisibles",
+    "status": "PASS",
+    "messages": [
+      "ORA-00942: table or view \"COMMERCE_APP\".\"COMMANDES\" does not exist",
+      "ORA-00942: table or view \"COMMERCE_APP\".\"LIGNES_COMMANDE\" does not exist",
+      "ORA-00942: table or view \"COMMERCE_APP\".\"PRODUITS\" does not exist",
+      "ORA-00942: table or view \"COMMERCE_APP\".\"CATEGORIES\" does not exist"
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST REPORTING - ecriture sur la vue interdite",
+    "status": "PASS",
+    "messages": [
+      "ORA-41900: missing UPDATE privilege on \"COMMERCE_APP\".\"V_RPT_COMMANDES\"",
+      "ORA-41900: missing INSERT privilege on \"COMMERCE_APP\".\"V_RPT_COMMANDES\""
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST REPORTING - RECHERCHER_CLIENTS corrigee interdite (4.4)",
+    "status": "PASS",
+    "messages": [
+      "ORA-06550: line 1, column 7:",
+      "PLS-00201: identifier 'COMMERCE_APP.RECHERCHER_CLIENTS' must be declared",
+      "ORA-06550: line 1, column 7:"
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  },
+  {
+    "test": "TEST REPORTING - procedure vulnerable interdite (4.4)",
+    "status": "BLOCKED",
+    "messages": [
+      "ORA-06550: line 1, column 7:",
+      "PLS-00201: identifier 'COMMERCE_TEST.RECHERCHER_CLIENTS' must be declared",
+      "ORA-06550: line 1, column 7:"
+    ],
+    "reason": "Objet COMMERCE_TEST absent de la reconstruction : refus non attribuable au seul privilege"
+  },
+  {
+    "test": "TEST REPORTING - creation objet interdite, dernier test de cette session",
+    "status": "PASS",
+    "messages": [
+      "ORA-01031: insufficient privileges"
+    ],
+    "reason": "Refus Oracle observe et compatible avec le test"
+  }
+]

@@ -1,0 +1,7 @@
+SET PAGESIZE 100 LINESIZE 200 NUMWIDTH 30
+SELECT 'VOLUMES|'||(SELECT COUNT(*) FROM clients)||'|'||(SELECT COUNT(*) FROM categories)||'|'||(SELECT COUNT(*) FROM produits)||'|'||(SELECT COUNT(*) FROM commandes)||'|'||(SELECT COUNT(*) FROM lignes_commande) AS preuve FROM dual;
+SELECT 'CONTRAINTES|'||COUNT(*)||'|'||SUM(CASE WHEN status='ENABLED' AND validated='VALIDATED' THEN 1 ELSE 0 END) AS preuve FROM user_constraints WHERE table_name IN ('CLIENTS','CATEGORIES','PRODUITS','COMMANDES','LIGNES_COMMANDE','COMMERCE_PROJECT_MARKER');
+WITH d AS (SELECT ROW_NUMBER() OVER(ORDER BY id_commande) rn,id_commande,id_client,date_commande,statut FROM commandes), h AS (SELECT TO_CHAR(rn,'FM9999999990')||'|'||TO_CHAR(id_commande,'FM9999999990')||'|'||TO_CHAR(id_client,'FM9999999990')||'|'||TO_CHAR(date_commande,'YYYY-MM-DD HH24:MI:SS')||'|'||statut AS ligne FROM d)
+SELECT 'EMPREINTE_COMMANDES|'||COUNT(*)||'|'||SUM(ORA_HASH(ligne,4294967295,0))||'|'||SUM(ORA_HASH(ligne,4294967295,1)) AS preuve FROM h;
+WITH d AS (SELECT ROW_NUMBER() OVER(ORDER BY id_commande,id_produit) rn,id_commande,id_produit,quantite,prix_unitaire FROM lignes_commande), h AS (SELECT TO_CHAR(rn,'FM9999999990')||'|'||TO_CHAR(id_commande,'FM9999999990')||'|'||TO_CHAR(id_produit,'FM9999999990')||'|'||TO_CHAR(quantite,'FM999999990')||'|'||TO_CHAR(prix_unitaire,'FM9999999990D00','NLS_NUMERIC_CHARACTERS=''.,''') AS ligne FROM d)
+SELECT 'EMPREINTE_LIGNES|'||COUNT(*)||'|'||SUM(ORA_HASH(ligne,4294967295,0))||'|'||SUM(ORA_HASH(ligne,4294967295,1)) AS preuve FROM h;

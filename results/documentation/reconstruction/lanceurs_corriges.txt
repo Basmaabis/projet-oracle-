@@ -1,0 +1,12 @@
+work/oracle_optimisation/baseline_runner.py
+work/oracle_optimisation/experiences_runner.py
+work/oracle_optimisation/experiences_reprise_runner.py
+work/oracle_optimisation/ab_cout_runner.py
+work/oracle_part2/repeat_incident_trials.py
+work/oracle_part4/audit/audit_runner.py
+work/oracle_part4/audit/audit_reprise.py
+work/oracle_part4/audit/complement_42.py
+work/oracle_part4/audit/valider_prix.py
+work/oracle_optimisation/lancer_experience.ps1
+tools/oracle_target.py
+tools/OracleTarget.ps1

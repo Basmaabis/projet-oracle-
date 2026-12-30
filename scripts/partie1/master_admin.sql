@@ -1,32 +1,40 @@
-@@../charger_secrets.sql
--- Initialisation exclusivement dans une nouvelle instance Oracle isolée.
--- Session SYSDBA, aucun script applicatif exécuté ici.
-SET ECHO OFF VERIFY OFF DEFINE ON
+@/scripts/scripts/charger_secrets.sql
+SET ECHO OFF VERIFY OFF DEFINE ON SERVEROUTPUT ON
 WHENEVER OSERROR EXIT FAILURE ROLLBACK
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
 ALTER SESSION SET CONTAINER=FREEPDB1;
-SHOW CON_NAME
-SET SERVEROUTPUT ON
 DECLARE
-  n NUMBER;
-  v_omf VARCHAR2(4000);
 BEGIN
-  IF SYS_CONTEXT('USERENV','ISDBA')<>'TRUE' THEN
-    RAISE_APPLICATION_ERROR(-20030,'SYSDBA requis');
-  END IF;
-  SELECT COUNT(*) INTO n FROM dba_users WHERE username LIKE 'COMMERCE%';
-  IF n<>0 THEN RAISE_APPLICATION_ERROR(-20031,'Proprietaire COMMERCE existant, aucun changement'); END IF;
-  SELECT COUNT(*) INTO n FROM dba_tablespaces WHERE tablespace_name='TS_COMMERCE';
-  IF n<>0 THEN RAISE_APPLICATION_ERROR(-20032,'Tablespace existant, aucun changement'); END IF;
-  SELECT value INTO v_omf FROM v$parameter WHERE name='db_create_file_dest';
-  IF v_omf IS NULL THEN RAISE_APPLICATION_ERROR(-20033,'Configurer OMF dans la nouvelle instance avant initialisation'); END IF;
+ IF SYS_CONTEXT('USERENV','ISDBA')<>'TRUE' THEN RAISE_APPLICATION_ERROR(-20030,'SYSDBA requis'); END IF;
 END;
 /
--- Saisir un secret sans guillemet double ni esperluette.
-CREATE TABLESPACE ts_commerce DATAFILE SIZE 128M AUTOEXTEND ON NEXT 64M MAXSIZE 1024M;
-CREATE USER commerce_app IDENTIFIED BY "&&p_initial_pwd"
-  DEFAULT TABLESPACE ts_commerce TEMPORARY TABLESPACE temp QUOTA 1024M ON ts_commerce;
-UNDEFINE p_initial_pwd
-GRANT CREATE SESSION, CREATE TABLE TO commerce_app;
-PROMPT INITIALISATION_ADMIN_TERMINEE
-PROMPT Ouvrir une session COMMERCE_APP distincte avant master.sql.
+VARIABLE suite_admin VARCHAR2(80)
+DECLARE u NUMBER; t NUMBER; n NUMBER;
+BEGIN
+ SELECT COUNT(*) INTO u FROM dba_users WHERE username='COMMERCE_APP';
+ SELECT COUNT(*) INTO t FROM dba_tablespaces WHERE tablespace_name='TS_COMMERCE';
+ IF u=0 AND t=0 THEN
+  SELECT COUNT(*) INTO n FROM v$parameter WHERE name='db_create_file_dest' AND value IS NOT NULL;
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20033,'OMF requis avant creation'); END IF;
+  :suite_admin:='/scripts/scripts/partie1/master_admin_creer.sql';
+ ELSIF u=1 AND t=1 THEN
+  SELECT COUNT(*) INTO n FROM dba_users WHERE username='COMMERCE_APP'
+   AND oracle_maintained='N' AND default_tablespace='TS_COMMERCE' AND temporary_tablespace='TEMP';
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20031,'Configuration proprietaire non conforme'); END IF;
+  SELECT COUNT(*) INTO n FROM dba_tablespaces WHERE tablespace_name='TS_COMMERCE'
+   AND contents='PERMANENT' AND status='ONLINE';
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20032,'Tablespace non conforme'); END IF;
+  SELECT COUNT(*) INTO n FROM dba_ts_quotas WHERE username='COMMERCE_APP'
+   AND tablespace_name='TS_COMMERCE' AND max_bytes>=1073741824;
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20033,'Quota dedie insuffisant'); END IF;
+  SELECT COUNT(*) INTO n FROM dba_sys_privs WHERE grantee='COMMERCE_APP' AND privilege='CREATE SESSION';
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20034,'CREATE SESSION absent'); END IF;
+  :suite_admin:='/scripts/scripts/partie1/relance_ignore.sql';
+ ELSE RAISE_APPLICATION_ERROR(-20035,'Initialisation partielle : aucun changement automatique');
+ END IF;
+END;
+/
+COLUMN choix_relance NEW_VALUE CHOIX_RELANCE NOPRINT
+SELECT :suite_admin AS choix_relance FROM dual;
+@&&CHOIX_RELANCE
+UNDEFINE CHOIX_RELANCE

@@ -1,0 +1,60 @@
+{
+  "releve_utc": "2026-12-21T18:42:22+00:00",
+  "nature": "LECTURES UNIQUEMENT, aucun lancement de reconstruction",
+  "windows": {
+    "ram_totale_gib": 15.56,
+    "ram_libre_gib": 2.76,
+    "cpu_logiques": 8,
+    "disque_C_libre_gib": 139.29,
+    "port_1522_entrees": 0
+  },
+  "docker": {
+    "cpu": 8,
+    "memoire_octets": 8091033600,
+    "memoire_oracle_existante": "1.929 GiB",
+    "mem_available_linux_kib": 5393180,
+    "espace_libre_overlay_octets": 976047988736
+  },
+  "existant": {
+    "nom": "oracle-free",
+    "id": "f18a8dab9a74dcc7c76cfc27dd2547b3a0afa1aa037c2239195b0ca970821b25",
+    "image": "sha256:f5a1791bf5628fd1a97e07584ff5ac5537da5021c23e70f5083f48c8fcd6476e",
+    "montages": [
+      {
+        "source": "C:\\projet_oracle",
+        "destination": "/scripts",
+        "rw": true
+      }
+    ],
+    "stockage_database": "Aucun montage /opt/oracle/oradata listé, données dans la couche inscriptible du conteneur",
+    "memoire_limitee": false,
+    "cpu_limite": false
+  },
+  "isole_existant": false,
+  "limites_releve": [
+    "Les valeurs mémoire varient et doivent être relues avant démarrage.",
+    "Les espaces Linux overlay et Windows sont des vues différentes, non additionnables.",
+    "Le premier accès CIM restreint a échoué, le relevé élevé a réussi."
+  ],
+  "stockage_confirme": {
+    "instant_utc": "2026-12-21T18:49:37.6748130+00:00",
+    "nature": "lecture seule Windows, aucun SQL, aucun montage VHDX",
+    "vhdx_donnees": "C:\\Users\\Lenovo\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+    "longueur_fichier_octets": 50880053248,
+    "longueur_fichier_gio": 47.386,
+    "vhdx_distribution": "C:\\Users\\Lenovo\\AppData\\Local\\Docker\\wsl\\main\\ext4.vhdx",
+    "longueur_vhdx_distribution_octets": 117440512,
+    "source_confirmation_distribution": "registre WSL HKCU Lxss, docker-desktop BasePath wsl/main",
+    "volume_hote": "C:",
+    "filesystem": "NTFS",
+    "libre_octets_psdrive": 149639815168,
+    "libre_octets_cim": 149640278016,
+    "taille_volume_octets_cim": 510770802688,
+    "limites": [
+      "Releves sequentiels, espace libre variable.",
+      "Longueur VHDX distincte du nombre de blocs alloues.",
+      "Espace logique Linux non additionnable au libre Windows.",
+      "Stockage suffisant pour le budget estime, aucune reconstruction executee."
+    ]
+  }
+}

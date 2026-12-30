@@ -1,9 +1,0 @@
-Contrôles effectués sans connexion Oracle ni Docker.
-
-- Fichiers copiés sous scripts/ : 64.
-- Références @/@@ statiques : toutes les cibles locales existent.
-- Référence dynamique à vérifier à l'exécution : partie2/04_recuperation.sql -> recup_&RECUP_STEP..sql.
-- Chemins Windows absolus dans scripts/, tests/ et tools/ : aucun restant.
-- /scripts est conservé lorsqu'il désigne le montage interne du conteneur.
-- Interpréteur Python hôte indisponible : la syntaxe Python n'a pas pu être compilée; seul le contrôle statique des chemins a été effectué.
-- results/ et backup/ n'ont pas été modifiés.

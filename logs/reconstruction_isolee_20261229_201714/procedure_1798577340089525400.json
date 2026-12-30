@@ -1,0 +1,9 @@
+{
+  "phase": "PROCEDURE",
+  "role": "SYS",
+  "mode": "COMPLET",
+  "returncode": 0,
+  "seconds": 0.3584559000000809,
+  "errors": [],
+  "log": "procedure_1798577340089525400.log"
+}

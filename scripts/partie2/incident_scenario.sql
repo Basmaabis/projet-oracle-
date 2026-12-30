@@ -2,7 +2,7 @@
 SET ECHO OFF VERIFY OFF
 SET PAGES 100 LINES 180 NUMWIDTH 24
 WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
-@@../charger_secrets.sql
+@/scripts/scripts/charger_secrets.sql
 CONNECT COMMERCE_INCIDENT/"&&incident_pwd"@//localhost:1521/FREEPDB1
 UNDEFINE incident_pwd
 DECLARE

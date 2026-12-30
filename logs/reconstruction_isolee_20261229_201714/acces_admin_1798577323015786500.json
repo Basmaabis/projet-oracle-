@@ -1,0 +1,9 @@
+{
+  "phase": "ACCES_ADMIN",
+  "role": "SYS",
+  "mode": "COMPLET",
+  "returncode": 0,
+  "seconds": 0.6841316999998526,
+  "errors": [],
+  "log": "acces_admin_1798577323015786500.log"
+}

@@ -1,0 +1,21 @@
+EXPERIENCE ORACLE — COMMERCE_APP / FREEPDB1
+Statistiques collectées avant les mesures. Candidat retenu : IX_EXP_LIGNES_COUV2.
+BASE = SQL initial sans nouvel index ; INDEX = SQL initial avec index ;
+REWRITE = SQL réécrit avec index ; TRADE = SQL initial avec hint FULL(l).
+Une chauffe et cinq mesures par série. Temps en ms issus de V$SQL.
+Rows = lignes retournées. Gets = lectures cohérentes du curseur.
+La réécriture R1/R2 agrège les lignes par commande avant le regroupement final.
+R3 utilise une vue en ligne équivalente. Les doubles MINUS ont tous donné 0.
+
+Index précédent IX_EXP_LIGNES_COUV retiré. Second candidat sur
+(id_commande,quantite,prix_unitaire) conservé pour R1_T, 20 à 14 gets.
+Clé de jointure par égalité en tête, puis colonnes de couverture du montant.
+La plage de dates est dans COMMANDES ; l'index existant client/date la sert.
+Pas de tri sur cet index pour le classement agrégé de R3.
+Taille du second candidat : 16777216 octets. Gain global non systématique.
+Insertion de 10000 lignes, cinq mesures après chauffe, ROLLBACK à chaque fois.
+Médiane sans index : 0,02 s. Avec index : 0,02 s, résolution 0,01 s.
+Ces mesures ne démontrent pas l'absence de coût d'entretien.
+Le volume final de LIGNES_COMMANDE est 600000.
+
+Les sections suivantes reproduisent les mesures et plans observés.

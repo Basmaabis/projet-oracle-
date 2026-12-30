@@ -1,0 +1,9 @@
+{
+  "phase": "DONNEES",
+  "role": "COMMERCE_APP",
+  "mode": "COMPLET",
+  "returncode": 0,
+  "seconds": 74.7085976999997,
+  "errors": [],
+  "log": "donnees_1798576996787865900.log"
+}

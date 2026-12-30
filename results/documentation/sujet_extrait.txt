@@ -1,0 +1,306 @@
+PAGE 1
+Projet de fin de module — Administration Oracle et optimisation des 
+requêtes
+Présentation
+Sujet — Administrer et optimiser la base de données d’une plateforme de commandes en ligne Niveau 
+— Cycle ingénieur LSI · Organisation — Binômes, trois semaines · 
+Objectifs pédagogiques
+À l’issue du projet, chaque étudiant doit être capable de :
+1. concevoir un schéma relationnel qui garantit l’intégrité des données par des contraintes déclaratives 
+;
+2. gérer le stockage et les habilitations d’un schéma Oracle selon le principe du moindre privilège ;
+3. exécuter et chronométrer une procédure de récupération, puis en mesurer la perte de données ;
+4. lire un plan d’exécution, comparer les cardinalités estimées et réelles, et formuler un diagnostic ;
+5. mener une expérience de performance contrôlée et justifier une décision à partir de mesures.
+6. sécuriser une base Oracle : politique de mots de passe, audit des actions sensibles, protection des 
+données personnelles et prévention de l’injection SQL.
+Contexte
+Une plateforme de commerce en ligne gère ses clients, ses produits et ses commandes avec Oracle 
+Database. Le volume de données augmente : le tableau de bord commercial ralentit et la recherche 
+dans l’historique des commandes devient pénible. Par ailleurs, les droits d’accès sont trop larges et 
+l’équipe n’a jamais vérifié qu’elle pouvait récupérer ses données après un incident.
+Vous intervenez comme équipe DBA. Votre mission : mettre en place un environnement Oracle 
+reproductible, configurer les accès, tester une procédure de récupération et améliorer les performances 
+des requêtes à partir de mesures, et non d’intuitions.
+Environnement technique
+• Version : Oracle Database 19c ou 23ai (édition Free acceptée). Si vous n’utilisez pas 
+l’environnement du laboratoire, une image Docker d’Oracle Database Free est conseillée : elle 
+donne les droits d’administration nécessaires à toutes les parties.
+• Outils : SQL*Plus, SQLcl ou SQL Developer ; expdp/impdp ; RMAN si disponible.
+• Droits limités : si vous ne disposez pas des droits SYSDBA (création de tablespace, accès aux 
+vues V$), indiquez-le dès la première semaine à l’encadrant. Décrivez dans le rapport ce que 
+vous auriez fait avec ces droits ; vous ne serez pas pénalisé pour une contrainte de 
+l’environnement.
+• Reproductibilité : une base vide doit pouvoir être reconstruite entièrement à partir de vos 
+scripts, sans intervention manuelle.
+PAGE 2
+Partie 1 — Créer et peupler la base
+1.1 Schéma relationnel
+Le schéma comprend au minimum les tables CLIENTS, CATEGORIES, PRODUITS, COMMANDES et 
+LIGNES_COMMANDE. Les règles suivantes sont imposées ; vous pouvez en ajouter d’autres si vous les 
+justifiez.
+Règle Exigence
+Clés Clé primaire sur chaque table ; clé étrangère pour chaque 
+association. Indexez les clés étrangères que vos requêtes ou vos 
+suppressions utilisent, et justifiez ce choix.
+Statut de commande Valeurs autorisées : EN_ATTENTE, PAYEE, EXPEDIEE, LIVREE, 
+ANNULEE, contrôlées par une contrainte CHECK.
+Quantité Entier strictement positif.
+Prix Prix courant du produit et prix unitaire appliqué strictement 
+positifs.
+Prix historique Chaque ligne de commande conserve le prix unitaire appliqué au 
+moment de la commande, distinct du prix courant du produit.
+Unicité Adresse e-mail du client unique ; un même produit n’apparaît 
+qu’une fois par commande.
+Dates Date de commande obligatoire, de type DATE ou TIMESTAMP.
+Montant d’une commande. Par défaut, il se calcule à partir des lignes : somme de quantité × 
+prix_unitaire. Si vous stockez un montant total dans COMMANDES, expliquez comment vous garantissez 
+sa cohérence avec les lignes et ce que cela coûte.
+1.2 Génération des données
+Écrivez un script de génération de données synthétiques. Ses volumes sont paramétrables et ses 
+résultats reproductibles : fixez la graine, par exemple avec DBMS_RANDOM.SEED.
+Table Volume cible
+CLIENTS 20 000
+CATEGORIES 20 à 50
+PRODUITS 5 000
+COMMANDES 200 000, du 1er janvier 2024 au 31 décembre 2025
+LIGNES_COMMANDE au moins 600 000 (3 lignes par commande en moyenne)
+La distribution doit être réaliste et documentée :
+PAGE 3
+• Popularité : une minorité de produits concentre la majorité des ventes, par exemple 20 % des 
+produits pour environ 80 % des quantités.
+• Saisonnalité : au moins deux périodes de forte activité, par exemple les soldes et la fin d’année.
+• Clients : quelques gros clients (plusieurs centaines de commandes) et une majorité de clients 
+occasionnels.
+• Statuts : environ 5 % de commandes annulées.
+Vérifiez ces distributions par des requêtes et présentez-les dans le rapport. Elles conditionnent les plans 
+choisis par l’optimiseur.
+Si les ressources du laboratoire imposent un volume inférieur, indiquez le volume retenu et discutez son 
+effet sur les mesures : par exemple, une table qui tient en mémoire masque le coût des lectures 
+physiques.
+Partie 2 — Administrer l’environnement Oracle
+2.1 Stockage
+• Relevez la version d’Oracle (V$VERSION), l’architecture (CDB/PDB ou non) et l’environnement de 
+travail : machine, mémoire allouée (SGA), système.
+• Créez le schéma applicatif, son tablespace dédié et son quota. Si vos droits ne le permettent pas, 
+utilisez le tablespace attribué et expliquez la configuration que vous auriez choisie.
+• Relevez l’espace occupé par chaque table et chaque index (USER_SEGMENTS), après le 
+chargement puis après les optimisations.
+2.2 Habilitations
+Créez deux comptes de test, chacun associé à un rôle. Appliquez le principe du moindre privilège : aucun 
+privilège système ANY, aucun accès direct en écriture aux tables pour le rôle reporting.
+Rôle Doit pouvoir Ne doit pas pouvoir
+ROLE_OPERATEUR Consulter clients et produits ; 
+créer une commande et ses lignes 
+; changer le statut d’une 
+commande
+Modifier les prix des produits ; supprimer 
+des commandes ; créer des objets
+ROLE_REPORTING Lire les objets nécessaires aux 
+trois requêtes, de préférence via 
+des vues
+Insérer, modifier ou supprimer des 
+données ; lire les données personnelles 
+des clients non nécessaires aux analyses 
+(e-mail, téléphone)
+Vérifiez les habilitations en vous connectant avec chaque compte. Pour chaque rôle, montrez au moins 
+une opération autorisée et une opération refusée, avec le message d’erreur Oracle obtenu (par 
+exemple ORA-01031). Ces tests font partie des scripts livrés.
+2.3 Récupération après incident
+Le scénario est imposé, afin de mesurer la perte de données réelle :
+PAGE 4
+1. Effectuez une sauvegarde : export Data Pump du schéma, ou sauvegarde RMAN si l’environnement 
+le permet. Notez l’heure exacte, appelée T0.
+2. Enregistrez quelques nouvelles commandes après T0 : elles représentent l’activité normale.
+3. Notez l’heure T1, puis simulez une suppression accidentelle validée par COMMIT : par exemple, 
+toutes les commandes d’un mois et leurs lignes.
+4. Restaurez les données avec la procédure choisie.
+5. Vérifiez le résultat : comptages par table avant et après incident, absence de lignes orphelines, 
+contraintes à l’état ENABLED VALIDATED, et totaux de contrôle (par exemple la somme des 
+montants par mois).
+Dans le rapport, indiquez :
+• la durée de restauration observée (RTO) ;
+• le point dans le temps atteint et les données perdues entre T0 et T1 (RPO) ;
+• comment une restauration plus fine aurait pu éviter cette perte : FLASHBACK TABLE, requête AS 
+OF TIMESTAMP ou restauration RMAN à un instant donné.
+Le Flashback peut compléter la démonstration, mais il ne remplace pas la sauvegarde : il dépend de la 
+rétention de l’undo et ne protège pas contre la perte du stockage.
+Partie 3 — Diagnostiquer et optimiser les requêtes
+3.1 Les trois requêtes
+Toutes les requêtes utilisent des variables de liaison (:date_debut, :date_fin, :id_client) et un 
+intervalle semi-ouvert sur la date de commande : date_commande >= :date_debut AND 
+date_commande < :date_fin. Le montant d’une ligne est quantité × prix_unitaire.
+Requête Résultat attendu Précisions
+R1 — 
+Historique 
+client
+Les 20 commandes les plus récentes 
+d’un client sur la période, avec leur 
+date, leur montant total et leur 
+statut
+Tous statuts inclus. Tri par date décroissante, 
+puis par identifiant de commande 
+décroissant.
+R2 — Tableau 
+de bord 
+commercial
+Le montant des ventes par mois et 
+par catégorie sur la période
+Commandes ANNULEE exclues. Une ligne par 
+couple (mois, catégorie) ayant des ventes, 
+triée par mois puis par catégorie.
+R3 — 
+Produits les 
+plus vendus
+Les 10 produits les plus vendus en 
+quantité sur la période, avec la 
+quantité totale
+Commandes ANNULEE exclues. Égalités 
+départagées par identifiant produit croissant 
+; exactement 10 lignes.
+Pour les mesures, fixez les paramètres et notez-les dans le rapport :
+• R1 : deux clients, un gros client et un client typique, sur une période de 12 mois ;
+• R2 : une période courte (1 mois) et une période longue (12 mois) ;
+• R3 : une période de 3 mois.
+PAGE 5
+3.2 Démarche pour chaque requête
+1. Établir une référence. Collectez les statistiques de l’optimiseur après le chargement 
+(DBMS_STATS.GATHER_SCHEMA_STATS), puis relevez le plan d’exécution et les mesures avant toute 
+optimisation. Si vos droits le permettent, utilisez DBMS_XPLAN.DISPLAY_CURSOR avec le format 
+ALLSTATS LAST et l’indication GATHER_PLAN_STATISTICS pour comparer les lignes estimées (E-
+Rows) et réellement traitées (A-Rows). Sinon, utilisez SET AUTOTRACE. Précisez la méthode 
+employée.
+2. Formuler un diagnostic. Identifiez l’opération qui concentre le coût observé. Appuyez votre 
+hypothèse sur le plan et les mesures : écart entre estimation et réalité, parcours complet, tri 
+volumineux, nombre de lectures.
+3. Tester une modification ciblée. Ne changez qu’un seul élément à la fois. Sur l’ensemble du projet, 
+testez au moins un index composite et une réécriture SQL. Justifiez l’ordre des colonnes de l’index à 
+partir des prédicats d’égalité, de plage et de tri de la requête.
+4. Comparer les résultats. Utilisez les mêmes données, paramètres et statistiques avant et après 
+chaque modification. Vérifiez l’équivalence des résultats, par exemple avec deux MINUS croisés qui 
+doivent renvoyer zéro ligne. Exécutez une première fois pour chauffer le cache, puis mesurez au 
+moins cinq exécutions. Présentez le temps médian, les lectures logiques (consistent gets ou 
+Buffers) et les lignes traitées. Précisez les conditions de mesure : cache chaud ou froid, charge de la 
+machine, client utilisé.
+5. Conclure. Conservez les changements que vos mesures justifient. Documentez au moins un essai 
+sans gain ou un compromis observé.
+3.3 Mesurer le coût d’un index
+Un index accélère des lectures mais pèse sur les écritures. Pour l’index composite retenu, mesurez :
+• l’espace qu’il occupe ;
+• le temps d’insertion d’un lot fixe (par exemple 10 000 lignes de commande), avec et sans l’index.
+3.4 Extensions facultatives
+Ces pistes peuvent compenser des points perdus ailleurs, dans la limite de 2 points :
+• une vue matérialisée pour le tableau de bord, avec sa stratégie de rafraîchissement ;
+• le partitionnement de COMMANDES par intervalle de dates, si la licence le permet ;
+• l’effet de statistiques obsolètes ou d’un histogramme sur le plan choisi.
+Partie 4 — Sécuriser la base
+Les rôles de la partie 2 limitent ce que chacun peut faire. Cette partie protège les comptes, trace les 
+actions sensibles, protège les données personnelles et ferme une faille applicative. Chaque mesure est 
+démontrée par un test qui figure dans les scripts livrés (05_securite.sql).
+4.1 Comptes et mots de passe
+• Créez un profil PROFIL_APPLI pour les comptes de test : verrouillage après 5 échecs de 
+connexion (FAILED_LOGIN_ATTEMPTS), durée de verrouillage, expiration du mot de passe et 
+fonction de vérification de complexité (ORA12C_VERIFY_FUNCTION ou équivalente).
+PAGE 6
+• Démontrez le verrouillage : 5 tentatives erronées, puis l’erreur ORA-28000 à la sixième.
+• Le propriétaire du schéma applicatif ne sert pas aux connexions courantes. Verrouillez-le ou 
+créez-le sans mot de passe (NO AUTHENTICATION), puis justifiez ce choix.
+• Recensez les privilèges accordés à PUBLIC sur vos objets et les comptes ouverts de la base. 
+Corrigez ce qui relève de votre périmètre et signalez le reste.
+4.2 Audit
+• Activez l’audit unifié avec au moins trois politiques (CREATE AUDIT POLICY) : les suppressions 
+dans COMMANDES et LIGNES_COMMANDE, les modifications de prix dans PRODUITS et les échecs de 
+connexion.
+• Rejouez l’incident de la partie 2.3 avec l’audit actif. Retrouvez ensuite dans 
+UNIFIED_AUDIT_TRAIL qui a supprimé les données, à quelle heure, depuis quel poste et avec 
+quelle requête.
+• Mesurez le coût de l’audit : volume de traces produit par l’insertion de 10 000 lignes de 
+commande. Expliquez ce qu’il ne serait pas raisonnable d’auditer.
+• Sans le rôle AUDIT_ADMIN, écrivez les politiques et décrivez le résultat attendu.
+4.3 Données personnelles
+• Classez les colonnes de CLIENTS en données identifiantes (nom, e-mail, téléphone, adresse) et 
+données non sensibles.
+• Le rôle reporting ne lit que des vues sans données identifiantes, ou avec des valeurs 
+pseudonymisées : par exemple un hachage de l’e-mail calculé avec STANDARD_HASH. Démontrez 
+qu’il ne peut pas lire la table CLIENTS directement.
+• Le chiffrement transparent (TDE) et Data Redaction relèvent de l’option Advanced Security. Ne 
+les utilisez que si la licence de votre environnement la couvre ; sinon, expliquez en quelques 
+lignes ce qu’ils apporteraient.
+4.4 Injection SQL
+• Écrivez une procédure PL/SQL RECHERCHER_CLIENTS(p_nom) en deux versions : l’une construit 
+sa requête par concaténation de chaînes, l’autre utilise une variable de liaison.
+• Sur vos données de test, démontrez qu’une valeur de p_nom bien choisie fait renvoyer tous les 
+clients par la première version, et que la seconde la traite comme un simple nom.
+• Accordez au rôle opérateur uniquement le privilège EXECUTE sur la version corrigée. Justifiez le 
+choix entre AUTHID DEFINER et AUTHID CURRENT_USER.
+4.5 Extensions facultatives
+Une politique VPD (DBMS_RLS), si l’édition le permet, qui limite chaque opérateur aux clients de sa 
+région. Cette extension entre dans le plafond de 2 points de la partie 3.4.
+Calendrier
+PAGE 7
+calendrier · 3 semaines, 3 points d’étape
+À chaque point d’étape, le binôme présente en 5 minutes son avancement à l’encadrant. Les retours 
+portent sur la démarche et ne sont pas notés ; un blocage d’environnement doit être signalé au plus 
+tard au premier point.
+Livrables
+• Scripts SQL commentés et numérotés (01_schema.sql, 02_chargement.sql, 03_acces.sql…) 
+pour la création du schéma, le chargement, les accès, les tests, la récupération, la sécurité et les 
+optimisations. Un script maître exécute l’ensemble dans l’ordre. Les scripts peuvent être 
+relancés sans erreur bloquante.
+• Un README indiquant les prérequis, la version d’Oracle, les comptes à utiliser, l’ordre d’exécution 
+et la durée approximative du chargement.
+• Un rapport technique de 6 à 10 pages, annexes non comprises, avec :
+o le modèle relationnel et les contraintes ;
+o les choix d’administration et la matrice des droits ;
+o les preuves de récupération (comptages, RTO, RPO) ;
+o les mesures de sécurité et leurs preuves : verrouillage, extraits de la trace d’audit, 
+injection avant et après correction ;
+o les extraits pertinents des plans, les plans complets en annexe ;
+o un tableau comparatif des performances par requête : version, temps médian, lectures 
+logiques, lignes traitées, espace des index ;
+o un paragraphe sur les limites de vos mesures.
+• Une soutenance de 10 minutes, suivie de 5 minutes de questions, avec une démonstration 
+d’un contrôle d’accès et d’une comparaison avant/après. Chaque membre du binôme doit 
+pouvoir expliquer tous les choix techniques.
+Dépôt : une archive ou un dépôt Git par binôme, au format NOM1_NOM2_projet_oracle, avant la date 
+fixée par l’encadrant.
+Barème sur 20
+Critère Points Ce qui est attendu
+PAGE 8
+Modélisation, intégrité et 
+génération des données
+3 Contraintes complètes, distributions vérifiées, 
+génération reproductible
+Administration du stockage et 
+habilitations
+3 Moindre privilège, tests autorisés et refusés, espace 
+relevé
+Récupération et vérification des 
+données
+3 Scénario T0/T1 suivi, contrôles d’intégrité, RTO et 
+RPO chiffrés
+Sécurité : comptes, audit, données 
+personnelles, injection
+3 Verrouillage démontré, incident retrouvé dans 
+l’audit, données identifiantes protégées, injection 
+démontrée puis corrigée
+Diagnostic, optimisations et qualité 
+des mesures
+6 Diagnostic appuyé sur le plan, une variable changée 
+à la fois, résultats équivalents, médianes, 
+compromis documenté
+Reproductibilité, rapport et 
+soutenance
+2 Base reconstruite à partir des scripts, rapport clair, 
+réponses individuelles
+L’évaluation de l’optimisation porte sur la qualité du diagnostic, la validité des comparaisons et la 
+justification des décisions, et non sur l’ampleur du gain. Une amélioration faible ou nulle peut constituer 
+un résultat valable si l’expérience l’explique.
+La note peut être individualisée d’au plus 2 points selon les réponses de chacun aux questions de la 
+soutenance.
+Règles
+• Les scripts doivent s’exécuter sur une base vide ; un résultat qui n’est pas reproductible n’est 
+pas pris en compte.
+• Citez toute source externe (documentation, articles, forums).
+• Déclarez dans le rapport l’usage d’outils d’IA générative et ce à quoi ils ont servi. Vous restez 
+responsables de chaque ligne livrée et devez pouvoir l’expliquer.

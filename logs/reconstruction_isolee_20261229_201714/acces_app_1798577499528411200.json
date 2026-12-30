@@ -1,0 +1,9 @@
+{
+  "phase": "ACCES_APP",
+  "role": "COMMERCE_APP",
+  "mode": "COMPLET",
+  "returncode": 0,
+  "seconds": 2.566310999999587,
+  "errors": [],
+  "log": "acces_app_1798577499528411200.log"
+}

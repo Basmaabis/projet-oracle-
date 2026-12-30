@@ -1,0 +1,20 @@
+{
+  "scope": "ADMIN et DONNEES COMPLET uniquement dans oracle-test",
+  "load_seconds_end_to_end": 74.7085976999997,
+  "loader_duration_observed": [
+    "57.47"
+  ],
+  "rerun_seconds_end_to_end": 9.213825299999371,
+  "before": "invariants_1798577041616744200.log",
+  "after": "invariants_1798577100280132100.log",
+  "invariants_identical": true,
+  "observed_invariants": [
+    "VOLUMES|20000|30|5000|200000|899211",
+    "CONTRAINTES|34|34",
+    "EMPREINTE_COMMANDES|200000|429557593859154|429930509738240",
+    "EMPREINTE_LIGNES|899211|1931848361058631|1931218568115244"
+  ],
+  "rerun_loader_skipped": true,
+  "other_phases_tested": false,
+  "results_modified": false
+}

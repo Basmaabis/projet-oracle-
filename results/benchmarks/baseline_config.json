@@ -1,0 +1,19 @@
+{
+  "schema": "COMMERCE_APP",
+  "service": "//localhost:1521/FREEPDB1",
+  "gros_client": 1,
+  "gros_commandes": 894,
+  "typique_client": 13,
+  "typique_commandes": 4,
+  "typique_commandes_fenetre": 1,
+  "r1_debut": "2025-01-01",
+  "r1_fin": "2026-01-01",
+  "r2_mois_debut": "2025-07-01",
+  "r2_mois_fin": "2025-08-01",
+  "r2_annee_debut": "2025-01-01",
+  "r2_annee_fin": "2026-01-01",
+  "r3_debut": "2025-10-01",
+  "r3_fin": "2026-01-01",
+  "chauffes": 1,
+  "mesures": 10
+}

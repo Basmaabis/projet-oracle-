@@ -1,0 +1,14 @@
+{
+  "run_id": "20261229_201714",
+  "source": "C:\\Users\\Lenovo\\Downloads\\Abis_Elghrib_projet_oracle",
+  "project_copy": "C:\\Users\\Lenovo\\Downloads\\Abis_Elghrib_projet_oracle\\logs\\reconstruction_isolee_20261229_201714\\projet_final",
+  "container": "oracle-test",
+  "volume": "oracle-test-data-20261229_201714",
+  "image": "f5a1791bf562",
+  "memory_bytes": 3221225472,
+  "cpus": 2,
+  "network": "oracle-test-net-20261229_201714",
+  "sql_executed": false,
+  "attempt": 2,
+  "expected_id": "775ac769065ab3c445fd54caa3e6337d2983f2a250542e010f5822ce7d5a140d"
+}

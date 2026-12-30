@@ -1,0 +1,107 @@
+{
+  "nature": "REVUE STATIQUE, aucune execution Oracle",
+  "tests": [
+    {
+      "test": "Dependances directes presentes",
+      "statut": "PASS"
+    },
+    {
+      "test": "Generateur v2 uniquement",
+      "statut": "PASS"
+    },
+    {
+      "test": "Aucun script administratif dans master applicatif",
+      "statut": "PASS"
+    },
+    {
+      "test": "Mode verifie avant DDL",
+      "statut": "PASS"
+    },
+    {
+      "test": "Protection schema non vide avant DDL",
+      "statut": "PASS"
+    },
+    {
+      "test": "Aucun changement de connexion dans master applicatif",
+      "statut": "PASS"
+    },
+    {
+      "test": "Dependances transitives presentes",
+      "statut": "PASS"
+    },
+    {
+      "test": "Pas de connexion dans arbre applicatif",
+      "statut": "PASS"
+    },
+    {
+      "test": "Index simple FK dans schema",
+      "statut": "PASS"
+    },
+    {
+      "test": "Composite final separe du baseline",
+      "statut": "PASS"
+    },
+    {
+      "test": "Generateur et seuils inchanges",
+      "statut": "PASS"
+    },
+    {
+      "test": "Seuils figes attendus",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_admin.sql sans session applicative",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_admin.sql garde SYSDBA",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_admin.sql sans DROP",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_acces_admin.sql sans session applicative",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_acces_admin.sql garde SYSDBA",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_acces_admin.sql sans DROP",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_finalisation_admin.sql sans session applicative",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_finalisation_admin.sql garde SYSDBA",
+      "statut": "PASS"
+    },
+    {
+      "test": "master_finalisation_admin.sql sans DROP",
+      "statut": "PASS"
+    },
+    {
+      "test": "Arret sans remplacement dans initialisation",
+      "statut": "PASS"
+    }
+  ],
+  "fichiers_applicatifs_parcourus": [
+    "scripts\\partie1\\00_environnement.sql",
+    "scripts\\partie1\\00_garde_app.sql",
+    "scripts\\partie1\\01_schema.sql",
+    "scripts\\partie1\\02_chargement_v2.sql",
+    "scripts\\partie1\\04_verification_donnees.sql",
+    "scripts\\partie1\\05_tests_negatifs.sql",
+    "scripts\\partie1\\10_stockage.sql",
+    "scripts\\partie1\\13_validation_v2.sql",
+    "scripts\\partie1\\master.sql",
+    "scripts\\partie1\\test_distributions.sql"
+  ],
+  "dependances_manquantes": [],
+  "reconstruction_reelle": "BLOCKED, aucune instance Oracle isolee vide disponible"
+}

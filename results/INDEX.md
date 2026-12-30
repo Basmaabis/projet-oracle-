@@ -105,8 +105,8 @@ Les preuves historiques sont conservées. Les mesures ne sont pas rejouées sauf
 | Finalisation | CREATE TABLE revoque et COMMERCE_APP LOCKED | PASS | [Preuve](logs/finalisation/verrouillage.log) |
 | 4.2 | 10000 INSERT individuels avec mesures | PASS | [Preuve](audit/insert_individuel/rapport.md) |
 | Livrables | README consolides avec etat final | PASS | [Preuve](../work/oracle_part1/README.md) |
-| Git | Aucun motif de secret dans historique Git analyse | PASS | [Preuve](logs/finalisation/secrets_historique.json) |
-| Secrets | Scan secrets texte et archives texte, limites documentees | PASS | [Preuve](logs/finalisation/secrets_motifs.csv) |
+| Git | Aucun motif de secret dans historique Git analyse | PASS |  |
+| Secrets | Scan secrets texte et archives texte, limites documentees | PASS |  |
 | Revue finale | Ordre et dependances master applicatif, revue statique | PASS | [Preuve](documentation/reconstruction/tests_statiques.json) |
 | Revue finale | Test reel dans environnement isole vide | BLOCKED | [Preuve](documentation/reproductibilite_revue.md) |
 | Revue finale | Choix index, TDE, Data Redaction et AUTHID documentes | PASS | [Preuve](documentation/choix_index_securite.md) |

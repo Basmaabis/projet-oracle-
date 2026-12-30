@@ -1,0 +1,15 @@
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+SET ECHO OFF VERIFY OFF PAGES 1000 LINES 220 LONG 20000
+SELECT USER,SYS_CONTEXT('USERENV','CON_NAME') con_name FROM dual;
+VARIABLE prix_avant NUMBER
+BEGIN
+ SELECT prix_courant INTO :prix_avant FROM produits WHERE id_produit=1;
+END;
+/
+SELECT 'AVANT|'||TO_CHAR(:prix_avant,'FM9999999990D00','NLS_NUMERIC_CHARACTERS=''.,''') preuve FROM dual;
+UPDATE /* PRIX_20261221_150524 */ produits SET prix_courant=prix_courant+1 WHERE id_produit=1;
+SELECT 'PENDANT|'||TO_CHAR(prix_courant,'FM9999999990D00','NLS_NUMERIC_CHARACTERS=''.,''') preuve FROM produits WHERE id_produit=1;
+ROLLBACK;
+SELECT 'APRES|'||TO_CHAR(prix_courant,'FM9999999990D00','NLS_NUMERIC_CHARACTERS=''.,''') preuve FROM produits WHERE id_produit=1;
+SELECT 'ECART|'||TO_CHAR(prix_courant-:prix_avant,'FM9999999990D00','NLS_NUMERIC_CHARACTERS=''.,''') preuve FROM produits WHERE id_produit=1;
+EXIT SUCCESS ROLLBACK

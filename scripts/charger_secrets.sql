@@ -1,3 +1,3 @@
 SET ECHO OFF VERIFY OFF DEFINE ON
 WHENEVER OSERROR EXIT FAILURE ROLLBACK
-@@../secrets_local.sql
+@/scripts/secrets_local.sql

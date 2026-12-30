@@ -1,0 +1,10 @@
+SET ECHO OFF VERIFY OFF DEFINE ON SERVEROUTPUT ON
+WHENEVER OSERROR EXIT FAILURE ROLLBACK
+WHENEVER SQLERROR EXIT FAILURE ROLLBACK
+CREATE PROCEDURE commerce_app.rechercher_clients(
+  p_nom IN VARCHAR2, p_resultat OUT SYS_REFCURSOR) AUTHID DEFINER AS
+BEGIN
+  OPEN p_resultat FOR 'SELECT id_client, nom FROM clients WHERE nom = :nom' USING p_nom;
+END;
+/
+GRANT EXECUTE ON commerce_app.rechercher_clients TO role_operateur;

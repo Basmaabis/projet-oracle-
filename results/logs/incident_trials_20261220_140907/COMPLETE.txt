@@ -1,0 +1,1 @@
+PASS: six essais, droits et objets valides, R2 reporting reussi
