@@ -1,4 +1,6 @@
 # Projet Oracle
+<img width="491" height="188" alt="image" src="https://github.com/user-attachments/assets/912d877f-7e31-494f-b4da-f098c0c3ff21" />
+
 
 ## Prérequis
 
